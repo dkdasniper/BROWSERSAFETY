@@ -1,0 +1,85 @@
+{
+  "manifest_version": 3,
+  "name": "Cynux Shield",
+  "version": "1.3.0",
+  "description": "Detects camera/mic access and saves a local copy of it, toggles site permissions, blocks malicious/phishing sites via multiple threat sources, and inspects sites for tech stack, tracking, and cookie behavior.",
+  "permissions": [
+    "contentSettings",
+    "activeTab",
+    "storage",
+    "declarativeNetRequest",
+    "notifications",
+    "tabs",
+    "cookies",
+    "webRequest",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://safebrowsing.googleapis.com/*",
+    "https://urlhaus-api.abuse.ch/*"
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "cx-heuristics.js",
+        "inspector-content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js",
+        "inspector-inject.js",
+        "blocked.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
